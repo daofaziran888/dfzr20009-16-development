@@ -165,6 +165,7 @@ SEED_ROWS: dict[str, list[dict[str, Any]]] = {
             "登记编号": "ARTI-0001", "负责人": "李宗仁",
             "生效版本": "v1.0", "备注说明": "青花代表作品",
             "technique_id": 1, "artifact_status_verified": True,
+            "active_loan_id": None, "active_loan_no": None, "loan_history": [],
         },
         {
             "id": 2, "status": "已确认", "pending": False, "abnormal": False,
@@ -239,6 +240,20 @@ SEED_ROWS: dict[str, list[dict[str, Any]]] = {
             "登记编号": "EXHI-0005", "负责人": "周主任",
             "生效版本": "v1.0", "备注说明": "草稿展项",
             "artifact_id": 5, "exhibition_status_verified": False,
+        },
+    ],
+    "loan_handover": [
+        {
+            "id": 1, "status": "待验收", "pending": True, "abnormal": False,
+            "借出编号": "LOAN-0001", "登记编号": "HAND-0001",
+            "展览名称": "景德镇青花非遗展", "展馆": "中国非遗博览馆",
+            "作品名称": "青花缠枝莲纹梅瓶",
+            "签收权限": "库房签收专员核单签收，司机扫码出门",
+            "负责人": "王师傅", "生效版本": "v1.0",
+            "备注说明": "从展项EXHI-0001导出，待库房登记验收",
+            "exhibition_id": 1, "artifact_id": 1,
+            "artifact_登记编号": "ARTI-0001", "exhibition_version": "v1.0",
+            "warehouse_accepted": False, "actual_handover": None, "actual_return": None,
         },
     ],
     "review": [

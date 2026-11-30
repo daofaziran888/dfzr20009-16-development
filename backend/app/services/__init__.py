@@ -8,6 +8,7 @@ from app.services.technique import TechniqueService
 from app.services.apprentice import ApprenticeService
 from app.services.artifact import ArtifactService
 from app.services.exhibition import ExhibitionService
+from app.services.loan_handover import LoanHandoverService
 from app.services.review import ReviewService
 from app.services.funding import FundingService
 from app.services.training import TrainingService
@@ -28,6 +29,7 @@ SERVICES: dict[str, BaseModuleService] = {
     "apprentice": ApprenticeService(),
     "artifact": ArtifactService(),
     "exhibition": ExhibitionService(),
+    "loan_handover": LoanHandoverService(),
     "review": ReviewService(),
     "funding": FundingService(),
     "training": TrainingService(),

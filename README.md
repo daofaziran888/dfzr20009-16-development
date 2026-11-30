@@ -11,11 +11,12 @@
 .
 ├── frontend/                 Vue 3 + Vite + TypeScript 前端
 │   ├── src/views/WorkbenchView.vue|tsx  全部模块共享工作台
-│   ├── src/data/modules.ts              18个业务模块配置
+│   ├── src/data/modules.ts              19个业务模块配置
 │   ├── src/api/              统一请求封装
 │   └── vite.config.ts        dev server 配置（open: false）
 ├── backend/                  FastAPI（Python） 后端
 │   ├── app/routers/resource.py  通用查询/导出/登记/动作接口
+│   ├── app/routers/handover.py  从展项导出借展交接单入口
 │   ├── app/services/<key>.py    每个模块独立领域逻辑
 │   ├── app/services/base.py     共享服务骨架
 │   └── app/store.py          内存数据仓库与示例数据
@@ -56,6 +57,7 @@ npm run dev
 | 授徒记录 | `apprentice` | 授徒档案 | 学员姓名、入门时间、所学技艺 |
 | 作品收录 | `artifact` | 作品 | 作品名称、创作年份、所用技法 |
 | 展览排期 | `exhibition` | 展项 | 展览名称、展期起止、参展作品 |
+| 借展交接 | `loan_handover` | 借展交接单 | 借出编号、展馆、签收权限 |
 | 评级申报 | `review` | 申报材料 | 申报级别、技艺类别、推荐单位 |
 | 传承经费 | `funding` | 经费记录 | 拨款来源、金额、用途说明 |
 | 培训课程 | `training` | 课程 | 课程名称、授课师傅、学时安排 |
@@ -68,6 +70,13 @@ npm run dev
 | 工具养护 | `tool_maintenance` | 养护记录 | 工具名称、养护方式、养护周期 |
 | 成果发布 | `publish` | 发布记录 | 成果类型、发布平台、发布日期 |
 | 社区推广 | `community` | 推广活动 | 活动名称、受众群体、举办日期 |
+
+## 借展交接规则
+
+- 借展交接单只能从「展览排期」的展项导出（`POST /api/exhibition/{id}/loan-handover/export`），导出时固化作品、展馆、签收权限与展项版本快照，单据列清借出编号、展馆和签收权限。
+- 交接文件只能为其中列明的作品和展馆办理实际签收；库房须先「库房验收」登记受理，未验收的单不能签收。
+- 展项「更正作品」后版本递增：此前已取消且未在库房受理的交接单不能签出原作品；即使旧单已验收，只要与当前展项的作品/展馆/版本不一致，也不能签出原作品，须退回并等待新交接单。
+- 已经完成的借出（已签出）仍可凭原文件「核对归还」，不受展项后续版本影响；作品收录通过交接单关联原借出登记实际交接与归还，收回动作落到相应原借出。
 
 ## 约定
 
